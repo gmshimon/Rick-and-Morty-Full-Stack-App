@@ -261,6 +261,7 @@ const characterSlice = createSlice({
         state.reGenBackstoryLoading = false
         state.reGenBackstorySuccess = true
         state.reGenBackstoryError = false
+        state.singleCharacter = payload
         // update the character in place
         state.myCharacters = state.myCharacters?.map(char =>
           char._id === payload._id ? payload : char

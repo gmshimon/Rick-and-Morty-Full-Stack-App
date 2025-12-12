@@ -20,14 +20,10 @@ export default function ChatWindow ({ character, onClose }) {
   const endRef = useRef()
 
   useEffect(() => {
-    if (!character?._id) return
+    const characterId = character?._id || character?.id
+    if (!characterId) return
     dispatch(reset())
-    dispatch(fetchMessages(character._id))
-  }, [character, dispatch, isSendMessageSuccess])
-
-  // On character change: clear history and show initial greeting
-  useEffect(() => {
-    dispatch(reset())
+    dispatch(fetchMessages(characterId))
   }, [character, dispatch])
 
   // Always scroll to bottom when messages update

@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
 
 import { Label } from '@/components/ui/label'
 import EditCharacterModal from '@/components/modals/EditCharacterModal'
@@ -27,7 +28,6 @@ import { useDispatch, useSelector } from 'react-redux'
 import {
   deleteMyCharacter,
   getMyCharacter,
-  reGenerateBackstory,
   reset,
   updateMyCharacter
 } from '@/lib/Features/characterSlice'
@@ -47,94 +47,8 @@ const CharacterList = () => {
     deleteCharacterError,
     updateCharacterLoading,
     updateCharacterSuccess,
-    updateCharacterError,
-    reGenBackstoryLoading,
-    reGenBackstorySuccess,
-    reGenBackstoryError
+    updateCharacterError
   } = useSelector(state => state.character)
-  // const [characters, setCharacters] = useState([
-  //   {
-  //     id: 1,
-  //     name: 'Rick Sanchez',
-  //     species: 'Human',
-  //     status: 'Alive',
-  //     gender: 'Male',
-  //     origin: 'Earth (C-137)',
-  //     image: '👨‍🔬',
-  //     backstory: 'A genius scientist who drags his grandson on crazy adventures'
-  //   },
-  //   {
-  //     id: 2,
-  //     name: 'Morty Smith',
-  //     species: 'Human',
-  //     status: 'Alive',
-  //     gender: 'Male',
-  //     origin: 'Earth (C-137)',
-  //     image: '👦',
-  //     backstory: "Rick's good-hearted but easily distressed grandson"
-  //   },
-  //   {
-  //     id: 3,
-  //     name: 'Summer Smith',
-  //     species: 'Human',
-  //     status: 'Alive',
-  //     gender: 'Female',
-  //     origin: 'Earth (C-137)',
-  //     image: '👱‍♀️',
-  //     backstory: "Morty's older sister, intelligent and rebellious"
-  //   },
-  //   {
-  //     id: 4,
-  //     name: 'Beth Smith',
-  //     species: 'Human',
-  //     status: 'Alive',
-  //     gender: 'Female',
-  //     origin: 'Earth (C-137)',
-  //     image: '👩‍⚕️',
-  //     backstory: "Rick's daughter, a horse surgeon with daddy issues"
-  //   },
-  //   {
-  //     id: 5,
-  //     name: 'Jerry Smith',
-  //     species: 'Human',
-  //     status: 'Alive',
-  //     gender: 'Male',
-  //     origin: 'Earth (C-137)',
-  //     image: '🤵',
-  //     backstory: "Morty's father, often the butt of Rick's jokes"
-  //   },
-  //   {
-  //     id: 6,
-  //     name: 'Birdperson',
-  //     species: 'Bird-Person',
-  //     status: 'Alive',
-  //     gender: 'Male',
-  //     origin: 'Bird World',
-  //     image: '🦅',
-  //     backstory: "Rick's best friend, a stoic warrior from Bird World"
-  //   },
-  //   {
-  //     id: 7,
-  //     name: 'Mr. Meeseeks',
-  //     species: 'Meeseeks',
-  //     status: 'Unknown',
-  //     gender: 'Male',
-  //     origin: 'Mr. Meeseeks Box',
-  //     image: '💙',
-  //     backstory:
-  //       'Creatures created to serve a single purpose before ceasing to exist'
-  //   },
-  //   {
-  //     id: 8,
-  //     name: 'Evil Morty',
-  //     species: 'Human',
-  //     status: 'Alive',
-  //     gender: 'Male',
-  //     origin: 'Unknown',
-  //     image: '😈',
-  //     backstory: 'A mysterious evil version of Morty with sinister plans'
-  //   }
-  // ])
 
   const [currentPage, setCurrentPage] = useState(1)
   const [itemsPerPage, setItemsPerPage] = useState(5)
@@ -142,6 +56,19 @@ const CharacterList = () => {
   const [selectedCharacter, setSelectedCharacter] = useState(null)
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
   const [characterToDelete, setCharacterToDelete] = useState(null)
+  const totalCharacters = myCharacters?.length || 0
+  const aliveCount =
+    myCharacters?.filter(char => char.status === 'Alive').length || 0
+  const deadCount =
+    myCharacters?.filter(char => char.status === 'Dead').length || 0
+  const unknownCount = Math.max(totalCharacters - aliveCount - deadCount, 0)
+  const speciesCount = new Set(
+    (myCharacters || []).map(char => char.species || 'Unknown')
+  ).size || 0
+  const totalPages = Math.max(
+    Math.ceil((myCharacters?.length || 0) / itemsPerPage),
+    1
+  )
 
   const dispatch = useDispatch()
 
@@ -228,32 +155,19 @@ const CharacterList = () => {
       })
       dispatch(reset())
     }
-    if (reGenBackstorySuccess) {
-      toast.success('Backstory re-generated successfully!', {
-        position: 'top-right',
-        autoClose: 3000,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-        progress: undefined,
-        theme: 'dark'
-      })
-      dispatch(reset())
-    }
-    if (reGenBackstoryError) {
-      toast.error('Failed to re-generate', {
-        position: 'top-right',
-        autoClose: 3000,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-        progress: undefined,
-        theme: 'dark'
-      })
-      dispatch(reset())
-    }
+    // if (reGenBackstorySuccess) {
+    //   toast.success('Backstory re-generated successfully!', {
+    //     position: 'top-right',
+    //     autoClose: 3000,
+    //     hideProgressBar: false,
+    //     closeOnClick: true,
+    //     pauseOnHover: true,
+    //     draggable: true,
+    //     progress: undefined,
+    //     theme: 'dark'
+    //   })
+    //   dispatch(reset())
+    // }
   }, [
     dispatch,
     createCharacterSuccess,
@@ -261,9 +175,7 @@ const CharacterList = () => {
     deleteCharacterSuccess,
     deleteCharacterError,
     updateCharacterSuccess,
-    updateCharacterError,
-    reGenBackstoryError,
-    reGenBackstorySuccess
+    updateCharacterError
   ])
 
   const handleEditCharacter = character => {
@@ -283,14 +195,26 @@ const CharacterList = () => {
     setDeleteDialogOpen(true)
   }
 
-  const handleGenerate = character => {
-    dispatch(reGenerateBackstory(character?._id))
-  }
-
   const handleConfirmDelete = () => {
     dispatch(deleteMyCharacter(characterToDelete))
     setDeleteDialogOpen(false)
     setCharacterToDelete(null)
+  }
+
+  const paginatedCharacters =
+    myCharacters
+      ?.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage) ||
+    []
+  const showingStart =
+    totalCharacters === 0 ? 0 : (currentPage - 1) * itemsPerPage + 1
+  const showingEnd = Math.min(currentPage * itemsPerPage, totalCharacters)
+
+  const statusTone = status => {
+    if (status === 'Alive')
+      return 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+    if (status === 'Dead')
+      return 'bg-rose-100 text-rose-800 border border-rose-200'
+    return 'bg-slate-100 text-slate-800 border border-slate-200'
   }
 
   return (
@@ -304,110 +228,176 @@ const CharacterList = () => {
           <Loading />
         </div>
       ) : (
-        <Card className='p-6'>
-          <div className='flex justify-between items-center mb-6'>
-            <div className=''>
-              <h2 className='text-2xl font-bold'>Character List</h2>
-              <span className='font-bold mt-2 text-sm'>
-                Click each row to view details of character
-              </span>
+        <div className='space-y-5'>
+          <Card className='relative overflow-hidden border-0 bg-gradient-to-r from-sky-600 via-indigo-600 to-indigo-700 text-white shadow-xl'>
+            <div className='absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_20%_20%,white,transparent_25%),radial-gradient(circle_at_80%_0%,white,transparent_20%)]' />
+            <div className='relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between p-6'>
+              <div className='space-y-2'>
+                <p className='text-xs uppercase tracking-[0.2em] text-white/70'>
+                  Roster overview
+                </p>
+                <h2 className='text-3xl font-bold leading-tight'>
+                  Character List
+                </h2>
+                <p className='text-white/80 text-sm max-w-xl'>
+                  Browse your creations, jump into relationships, or refine
+                  their details - all in one place.
+                </p>
+              </div>
+              <div className='flex flex-wrap items-center gap-3'>
+                <div className='grid grid-cols-2 md:grid-cols-4 gap-3'>
+                  <Card className='bg-white/10 backdrop-blur border-white/20 px-4 py-3 text-white shadow-sm'>
+                    <p className='text-xs uppercase text-white/70'>Total</p>
+                    <p className='text-2xl font-semibold'>{totalCharacters}</p>
+                  </Card>
+                  <Card className='bg-white/10 backdrop-blur border-white/20 px-4 py-3 text-white shadow-sm'>
+                    <p className='text-xs uppercase text-white/70'>Alive</p>
+                    <p className='text-2xl font-semibold'>{aliveCount}</p>
+                  </Card>
+                  <Card className='bg-white/10 backdrop-blur border-white/20 px-4 py-3 text-white shadow-sm'>
+                    <p className='text-xs uppercase text-white/70'>Dead</p>
+                    <p className='text-2xl font-semibold'>{deadCount}</p>
+                  </Card>
+                  <Card className='bg-white/10 backdrop-blur border-white/20 px-4 py-3 text-white shadow-sm'>
+                    <p className='text-xs uppercase text-white/70'>Species</p>
+                    <p className='text-2xl font-semibold'>{speciesCount}</p>
+                  </Card>
+                </div>
+                <AddCharacterModal />
+              </div>
             </div>
-            <AddCharacterModal />
-          </div>
+          </Card>
 
-          <div className='space-y-4'>
-            <div className='flex items-center justify-end space-x-2'>
-              <Label htmlFor='items-per-page'>Items per page:</Label>
-              <select
-                id='items-per-page'
-                className='border rounded p-1'
-                value={itemsPerPage}
-                onChange={e => setItemsPerPage(Number(e.target.value))}
-              >
-                <option value={5}>5</option>
-                <option value={10}>10</option>
-                <option value={15}>15</option>
-              </select>
+          <Card className='p-6 shadow-sm border border-border/80'>
+            <div className='flex flex-col gap-3 md:flex-row md:items-center md:justify-between mb-4'>
+              <div className='space-y-1'>
+                <h3 className='text-lg font-semibold'>Manage your roster</h3>
+                <p className='text-sm text-muted-foreground'>
+                  View details, edit, or remove characters without leaving the
+                  list.
+                </p>
+              </div>
+              <div className='flex items-center gap-3'>
+                <Label htmlFor='items-per-page' className='text-sm'>
+                  Items per page
+                </Label>
+                <select
+                  id='items-per-page'
+                  className='border rounded-full px-3 py-2 text-sm bg-muted/50'
+                  value={itemsPerPage}
+                  onChange={e => setItemsPerPage(Number(e.target.value))}
+                >
+                  <option value={5}>5</option>
+                  <option value={10}>10</option>
+                  <option value={15}>15</option>
+                </select>
+              </div>
             </div>
 
-            <div className='rounded-md border'>
+            <div className='rounded-2xl border bg-card overflow-hidden'>
               <Table>
                 <TableHeader>
-                  <TableRow>
-                    <TableHead>Image</TableHead>
-                    <TableHead>Name</TableHead>
-                    <TableHead>Species</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead>Gender</TableHead>
-                    <TableHead>Origin</TableHead>
-                    <TableHead>Backstory</TableHead>
+                  <TableRow className='bg-muted/60'>
+                    <TableHead className='text-xs uppercase tracking-wide text-muted-foreground'>
+                      Image
+                    </TableHead>
+                    <TableHead className='text-xs uppercase tracking-wide text-muted-foreground'>
+                      Name
+                    </TableHead>
+                    <TableHead className='text-xs uppercase tracking-wide text-muted-foreground'>
+                      Species
+                    </TableHead>
+                    <TableHead className='text-xs uppercase tracking-wide text-muted-foreground'>
+                      Status
+                    </TableHead>
+                    <TableHead className='text-xs uppercase tracking-wide text-muted-foreground'>
+                      Gender
+                    </TableHead>
+                    <TableHead className='text-xs uppercase tracking-wide text-muted-foreground'>
+                      Origin
+                    </TableHead>
+                    <TableHead className='text-xs uppercase tracking-wide text-muted-foreground'>
+                      Backstory
+                    </TableHead>
+                    <TableHead className='text-xs uppercase tracking-wide text-muted-foreground'>
+                      Actions
+                    </TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {myCharacters
-                    ?.slice(
-                      (currentPage - 1) * itemsPerPage,
-                      currentPage * itemsPerPage
-                    )
-                    .map(character => (
+                  {paginatedCharacters.length === 0 ? (
+                    <TableRow>
+                      <TableCell
+                        colSpan={8}
+                        className='py-10 text-center text-muted-foreground'
+                      >
+                        No characters yet. Add one to get started.
+                      </TableCell>
+                    </TableRow>
+                  ) : (
+                    paginatedCharacters.map(character => (
                       <TableRow
                         key={character._id}
-                        className='hover:bg-muted/50 transition-colors cursor-pointer relative group'
-                        onClick={() =>
-                          router.push(`/relation/${character._id}`)
-                        }
-                        title='Click to view relationships'
+                        className='hover:bg-muted/70 transition-colors'
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.3 }}
+                        transition={{ duration: 0.2 }}
                       >
-                        <TableCell className='text-2xl'>
-                          <img
-                            src={character.image}
-                            alt={`${character.name} avatar`}
-                            className='w-12 h-12 rounded-full object-cover'
-                          />
+                        <TableCell>
+                          <div className='relative w-12 h-12'>
+                            <img
+                              src={character.image}
+                              alt={`${character.name} avatar`}
+                              className='w-12 h-12 rounded-full object-cover border border-border'
+                            />
+                          </div>
                         </TableCell>
-                        <TableCell>{character.name}</TableCell>
-                        <TableCell>{character.species}</TableCell>
-                        <TableCell>{character.status}</TableCell>
-                        <TableCell>{character.gender}</TableCell>
-                        <TableCell>{character.origin}</TableCell>
-                        <TableCell
-                          title={character.backstory}
-                          className='max-w-xs truncate'
-                        >
-                          {character.backstory}
+                        <TableCell className='font-medium'>
+                          {character.name}
                         </TableCell>
                         <TableCell>
-                          <div className='flex gap-2'>
+                          <Badge
+                            variant='secondary'
+                            className='rounded-full px-3 py-1 text-xs capitalize'
+                          >
+                            {character.species || 'Unknown'}
+                          </Badge>
+                        </TableCell>
+                        <TableCell>
+                          <Badge
+                            variant='secondary'
+                            className={`${statusTone(
+                              character.status
+                            )} rounded-full px-3 py-1 text-xs`}
+                          >
+                            {character.status || 'Unknown'}
+                          </Badge>
+                        </TableCell>
+                        <TableCell>{character.gender || '-'}</TableCell>
+                        <TableCell>{character.origin || '-'}</TableCell>
+                        <TableCell
+                          title={character.backstory}
+                          className='max-w-xs truncate text-muted-foreground'
+                        >
+                          {character.backstory || 'No backstory yet'}
+                        </TableCell>
+                        <TableCell>
+                          <div className='flex flex-wrap gap-2'>
+                            <Button
+                              variant='outline'
+                              size='sm'
+                              onClick={() =>
+                                router.push(`/relation/${character._id}`)
+                              }
+                            >
+                              View Details
+                            </Button>
                             <Button
                               variant='secondary'
                               size='sm'
                               onClick={() => handleEditCharacter(character)}
                             >
                               Edit
-                            </Button>
-                            <Button
-                              variant='default'
-                              size='sm'
-                              disabled={reGenBackstoryLoading}
-                              className='bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600 text-white relative overflow-hidden group'
-                              onClick={() => handleGenerate(character)}
-                            >
-                              {reGenBackstoryLoading ? (
-                                <div className='flex items-center gap-2'>
-                                  <div className='size-4 border-2 border-white border-t-transparent rounded-full animate-spin' />
-                                  Generating...
-                                </div>
-                              ) : (
-                                <>
-                                  <span className='relative z-10'>
-                                    Generate Backstory
-                                  </span>
-                                  <div className='absolute inset-0 bg-gradient-to-r from-indigo-600 to-purple-600 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left' />
-                                </>
-                              )}
                             </Button>
                             <Button
                               variant='destructive'
@@ -419,22 +409,18 @@ const CharacterList = () => {
                           </div>
                         </TableCell>
                       </TableRow>
-                    ))}
+                    ))
+                  )}
                 </TableBody>
               </Table>
             </div>
 
-            <div className='flex items-center justify-between'>
+            <div className='flex flex-col gap-3 md:flex-row md:items-center md:justify-between mt-4'>
               <div className='text-sm text-muted-foreground'>
-                Showing{' '}
-                {Math.min(
-                  (currentPage - 1) * itemsPerPage + 1,
-                  myCharacters?.length
-                )}{' '}
-                to {Math.min(currentPage * itemsPerPage, myCharacters?.length)}{' '}
-                of {myCharacters?.length} entries
+                Showing {showingStart} to {showingEnd} of {totalCharacters}{' '}
+                entries
               </div>
-              <div className='flex items-center space-x-2'>
+              <div className='flex items-center gap-2'>
                 <Button
                   variant='outline'
                   size='sm'
@@ -443,31 +429,23 @@ const CharacterList = () => {
                 >
                   Previous
                 </Button>
-                <div className='flex items-center justify-center min-w-[2rem]'>
-                  {currentPage}
+                <div className='px-3 py-1 rounded-full border text-sm'>
+                  Page {currentPage} of {totalPages}
                 </div>
                 <Button
                   variant='outline'
                   size='sm'
                   onClick={() =>
-                    setCurrentPage(prev =>
-                      Math.min(
-                        prev + 1,
-                        Math.ceil(myCharacters?.length / itemsPerPage)
-                      )
-                    )
+                    setCurrentPage(prev => Math.min(prev + 1, totalPages))
                   }
-                  disabled={
-                    currentPage >=
-                    Math.ceil(myCharacters?.length / itemsPerPage)
-                  }
+                  disabled={currentPage >= totalPages}
                 >
                   Next
                 </Button>
               </div>
             </div>
-          </div>
-        </Card>
+          </Card>
+        </div>
       )}
 
       {/* Edit Modal */}

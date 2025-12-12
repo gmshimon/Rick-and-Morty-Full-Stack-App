@@ -1,0 +1,268 @@
+2025-12-12 10:41:24 [info]: User already exists: simon.rosedale99@gmail.com
+2025-12-12 10:41:34 [info]: User already exists: simon.rosedale99@gmail.com
+2025-12-12 10:42:38 [info]: User already exists: simon.rosedale99@gmail.com
+2025-12-12 10:42:38 [debug]: Cached user simon.rosedale99@gmail.com for 3600s
+2025-12-12 10:42:39 [info]: POST /api/user 200 181.132 ms - 407
+2025-12-12 10:42:39 [info]: POST /api/user/get-user 200 19.497 ms - 191
+2025-12-12 10:42:39 [info]: POST /api/user/get-user 200 33.018 ms - 191
+2025-12-12 10:42:50 [info]: Redis SET character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 10:42:50 [info]: GET /api/character/get-my-character 200 583.777 ms - 86687
+2025-12-12 10:42:50 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 10:42:50 [info]: GET /api/character/get-my-character 200 63.314 ms - 86684
+2025-12-12 10:48:19 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 10:48:19 [info]: GET /api/character/get-my-character 200 89.329 ms - 125820
+2025-12-12 10:48:19 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 10:48:19 [info]: GET /api/character/get-my-character 304 33.613 ms - -
+2025-12-12 10:48:23 [info]: Redis HIT chat:history:character:6816478d0fd11d488fa7fbe2
+2025-12-12 10:48:23 [info]: GET /api/message/6816478d0fd11d488fa7fbe2 200 22.285 ms - 1818
+2025-12-12 10:48:23 [info]: Redis HIT chat:history:character:6816478d0fd11d488fa7fbe2
+2025-12-12 10:48:23 [info]: GET /api/message/6816478d0fd11d488fa7fbe2 304 18.871 ms - -
+2025-12-12 10:48:28 [error]: 404 No endpoints found for deepseek/deepseek-r1-distill-qwen-32b:free.
+2025-12-12 10:48:28 [info]: POST /api/message 404 445.348 ms - 936
+2025-12-12 10:52:31 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 10:52:31 [info]: GET /api/character/get-my-character 304 40.798 ms - -
+2025-12-12 10:52:31 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 10:52:31 [info]: GET /api/character/get-my-character 304 22.355 ms - -
+2025-12-12 10:52:35 [error]: Backstory regeneration failed for 6816478d0fd11d488fa7fbe2: 404 No endpoints found for deepseek/deepseek-r1-distill-qwen-32b:free.
+2025-12-12 10:52:35 [info]: POST /api/character/generate-backstories/6816478d0fd11d488fa7fbe2 404 307.084 ms - 1114
+2025-12-12 10:52:36 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 10:52:36 [info]: GET /api/character/get-my-character 304 35.719 ms - -
+2025-12-12 10:52:36 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 10:52:36 [info]: GET /api/character/get-my-character 304 22.755 ms - -
+2025-12-12 10:52:36 [info]: Redis SET character:id:6816478d0fd11d488fa7fbe2
+2025-12-12 10:52:36 [info]: GET /api/character/6816478d0fd11d488fa7fbe2 200 180.682 ms - 612
+2025-12-12 10:52:36 [info]: Redis SET relationship:character:6816478d0fd11d488fa7fbe2
+2025-12-12 10:52:36 [info]: GET /api/relation/6816478d0fd11d488fa7fbe2 200 195.837 ms - 72
+2025-12-12 10:52:36 [info]: Redis HIT character:id:6816478d0fd11d488fa7fbe2
+2025-12-12 10:52:36 [info]: GET /api/character/6816478d0fd11d488fa7fbe2 200 42.255 ms - 626
+2025-12-12 10:52:36 [info]: Redis HIT relationship:character:6816478d0fd11d488fa7fbe2
+2025-12-12 10:52:36 [info]: GET /api/relation/6816478d0fd11d488fa7fbe2 200 56.599 ms - 72
+2025-12-12 10:52:46 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 10:52:46 [info]: GET /api/character/get-my-character 304 23.293 ms - -
+2025-12-12 10:52:46 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 10:52:46 [info]: GET /api/character/get-my-character 304 28.468 ms - -
+2025-12-12 10:53:13 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 10:53:13 [info]: GET /api/character/get-my-character 304 51.972 ms - -
+2025-12-12 10:53:13 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 10:53:13 [info]: GET /api/character/get-my-character 304 26.391 ms - -
+2025-12-12 10:53:14 [info]: Redis SET relationship:character:6816473a0fd11d488fa7fbde
+2025-12-12 10:53:14 [info]: GET /api/relation/6816473a0fd11d488fa7fbde 200 310.217 ms - 1030
+2025-12-12 10:53:14 [info]: Redis HIT relationship:character:6816473a0fd11d488fa7fbde
+2025-12-12 10:53:14 [info]: GET /api/relation/6816473a0fd11d488fa7fbde 200 29.755 ms - 1030
+2025-12-12 10:53:14 [info]: Redis SET character:id:6816473a0fd11d488fa7fbde
+2025-12-12 10:53:14 [info]: GET /api/character/6816473a0fd11d488fa7fbde 200 533.344 ms - 41859
+2025-12-12 10:53:14 [info]: Redis HIT character:id:6816473a0fd11d488fa7fbde
+2025-12-12 10:53:14 [info]: GET /api/character/6816473a0fd11d488fa7fbde 200 31.534 ms - 41873
+2025-12-12 10:53:18 [error]: 404 No endpoints found for deepseek/deepseek-r1-distill-qwen-32b:free.
+2025-12-12 10:53:18 [info]: POST /api/character/analyze-personality/6816473a0fd11d488fa7fbde 404 531.489 ms - 1105
+2025-12-12 10:53:28 [error]: Could not load the default credentials. Browse to https://cloud.google.com/docs/authentication/getting-started for more information.
+2025-12-12 10:53:28 [info]: POST /api/relation/predict 500 376.046 ms - 2060
+2025-12-12 10:55:00 [error]: Could not load the default credentials. Browse to https://cloud.google.com/docs/authentication/getting-started for more information.
+2025-12-12 10:55:00 [info]: POST /api/relation/predict 500 383.765 ms - 2060
+2025-12-12 10:55:14 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 10:55:14 [info]: GET /api/character/get-my-character 304 74.380 ms - -
+2025-12-12 10:55:14 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 10:55:14 [info]: GET /api/character/get-my-character 304 37.663 ms - -
+2025-12-12 10:55:17 [info]: Redis HIT character:id:6816473a0fd11d488fa7fbde
+2025-12-12 10:55:17 [info]: GET /api/character/6816473a0fd11d488fa7fbde 304 20.529 ms - -
+2025-12-12 10:55:17 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 10:55:17 [info]: GET /api/character/get-my-character 304 23.645 ms - -
+2025-12-12 10:55:17 [info]: Redis HIT relationship:character:6816473a0fd11d488fa7fbde
+2025-12-12 10:55:17 [info]: GET /api/relation/6816473a0fd11d488fa7fbde 304 31.992 ms - -
+2025-12-12 10:55:17 [info]: Redis HIT character:id:6816473a0fd11d488fa7fbde
+2025-12-12 10:55:17 [info]: GET /api/character/6816473a0fd11d488fa7fbde 304 20.342 ms - -
+2025-12-12 10:55:17 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 10:55:17 [info]: GET /api/character/get-my-character 304 30.505 ms - -
+2025-12-12 10:55:17 [info]: Redis HIT relationship:character:6816473a0fd11d488fa7fbde
+2025-12-12 10:55:17 [info]: GET /api/relation/6816473a0fd11d488fa7fbde 304 20.404 ms - -
+2025-12-12 10:55:18 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 10:55:18 [info]: GET /api/character/get-my-character 304 24.382 ms - -
+2025-12-12 10:55:18 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 10:55:18 [info]: GET /api/character/get-my-character 304 34.879 ms - -
+2025-12-12 10:55:21 [info]: Redis SET character:id:6816473a0fd11d488fa7fbde
+2025-12-12 10:55:21 [info]: Redis DEL [character:createdBy:6814a51d8bfe092dc37a0efb]
+2025-12-12 10:55:21 [info]: POST /api/character/generate-backstories/6816473a0fd11d488fa7fbde 200 4150.818 ms - 40572
+2025-12-12 10:55:32 [info]: Redis SET character:id:681647ca0fd11d488fa7fbe6
+2025-12-12 10:55:32 [info]: GET /api/character/681647ca0fd11d488fa7fbe6 200 507.800 ms - 44274
+2025-12-12 10:55:32 [info]: Redis HIT character:id:681647ca0fd11d488fa7fbe6
+2025-12-12 10:55:32 [info]: GET /api/character/681647ca0fd11d488fa7fbe6 200 30.597 ms - 44288
+2025-12-12 10:55:32 [info]: Redis SET character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 10:55:32 [info]: GET /api/character/get-my-character 200 635.633 ms - 125991
+2025-12-12 10:55:32 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 10:55:32 [info]: GET /api/character/get-my-character 200 34.774 ms - 125988
+2025-12-12 10:55:32 [info]: Redis SET relationship:character:681647ca0fd11d488fa7fbe6
+2025-12-12 10:55:32 [info]: GET /api/relation/681647ca0fd11d488fa7fbe6 200 918.551 ms - 554
+2025-12-12 10:55:32 [info]: Redis HIT relationship:character:681647ca0fd11d488fa7fbe6
+2025-12-12 10:55:32 [info]: GET /api/relation/681647ca0fd11d488fa7fbe6 200 28.716 ms - 554
+2025-12-12 10:55:33 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 10:55:33 [info]: GET /api/character/get-my-character 304 23.377 ms - -
+2025-12-12 10:55:33 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 10:55:33 [info]: GET /api/character/get-my-character 304 26.686 ms - -
+2025-12-12 10:55:48 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 10:55:48 [info]: GET /api/character/get-my-character 304 21.988 ms - -
+2025-12-12 10:55:48 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 10:55:48 [info]: GET /api/character/get-my-character 304 22.758 ms - -
+2025-12-12 10:55:49 [info]: Redis HIT chat:history:character:6816475e0fd11d488fa7fbe0
+2025-12-12 10:55:49 [info]: GET /api/message/6816475e0fd11d488fa7fbe0 200 19.037 ms - 4714
+2025-12-12 10:55:49 [info]: Redis HIT chat:history:character:6816475e0fd11d488fa7fbe0
+2025-12-12 10:55:49 [info]: GET /api/message/6816475e0fd11d488fa7fbe0 304 26.283 ms - -
+2025-12-12 10:55:52 [info]: Redis SET character:id:681647ca0fd11d488fa7fbe6
+2025-12-12 10:55:52 [info]: Redis DEL [character:createdBy:6814a51d8bfe092dc37a0efb]
+2025-12-12 10:55:52 [info]: POST /api/character/generate-backstories/681647ca0fd11d488fa7fbe6 200 20486.848 ms - 40868
+2025-12-12 10:56:16 [info]: POST /api/message 200 1401.671 ms - -
+2025-12-12 10:56:17 [info]: POST /api/user/get-user 200 18.229 ms - 191
+2025-12-12 10:56:17 [info]: POST /api/user/get-user 200 33.287 ms - 191
+2025-12-12 10:56:17 [info]: Redis SET character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 10:56:17 [info]: GET /api/character/get-my-character 200 655.127 ms - 125818
+2025-12-12 10:56:17 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 10:56:17 [info]: GET /api/character/get-my-character 200 27.159 ms - 125815
+2025-12-12 10:56:18 [info]: Redis HIT chat:history:character:6816473a0fd11d488fa7fbde
+2025-12-12 10:56:18 [info]: GET /api/message/6816473a0fd11d488fa7fbde 200 18.123 ms - 7868
+2025-12-12 10:56:18 [info]: Redis HIT chat:history:character:6816473a0fd11d488fa7fbde
+2025-12-12 10:56:18 [info]: GET /api/message/6816473a0fd11d488fa7fbde 304 18.997 ms - -
+2025-12-12 10:56:28 [info]: Redis DEL [chat:history:character:6816475e0fd11d488fa7fbe0]
+2025-12-12 10:56:34 [info]: POST /api/message 200 1070.814 ms - -
+2025-12-12 10:56:34 [info]: Redis HIT chat:history:character:6816473a0fd11d488fa7fbde
+2025-12-12 10:56:34 [info]: GET /api/message/6816473a0fd11d488fa7fbde 304 19.415 ms - -
+2025-12-12 10:56:34 [info]: Redis HIT chat:history:character:6816473a0fd11d488fa7fbde
+2025-12-12 10:56:34 [info]: GET /api/message/6816473a0fd11d488fa7fbde 304 19.323 ms - -
+2025-12-12 10:56:34 [info]: Redis DEL [chat:history:character:6816473a0fd11d488fa7fbde]
+2025-12-12 10:56:52 [info]: POST /api/user/get-user 200 18.619 ms - 191
+2025-12-12 10:56:52 [info]: POST /api/user/get-user 200 44.550 ms - 191
+2025-12-12 10:56:52 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 10:56:52 [info]: GET /api/character/get-my-character 304 34.125 ms - -
+2025-12-12 10:56:52 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 10:56:52 [info]: GET /api/character/get-my-character 304 26.321 ms - -
+2025-12-12 10:56:53 [info]: Redis SET chat:history:character:6816473a0fd11d488fa7fbde
+2025-12-12 10:56:53 [info]: GET /api/message/6816473a0fd11d488fa7fbde 200 161.125 ms - 9143
+2025-12-12 10:56:54 [info]: Redis HIT chat:history:character:6816473a0fd11d488fa7fbde
+2025-12-12 10:56:54 [info]: GET /api/message/6816473a0fd11d488fa7fbde 304 34.394 ms - -
+2025-12-12 10:58:11 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 10:58:11 [info]: GET /api/character/get-my-character 304 29.905 ms - -
+2025-12-12 10:58:11 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 10:58:11 [info]: GET /api/character/get-my-character 304 24.211 ms - -
+2025-12-12 10:58:14 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 10:58:14 [info]: GET /api/character/get-my-character 304 42.924 ms - -
+2025-12-12 10:58:14 [info]: Redis HIT character:id:6816473a0fd11d488fa7fbde
+2025-12-12 10:58:14 [info]: GET /api/character/6816473a0fd11d488fa7fbde 200 28.219 ms - 40581
+2025-12-12 10:58:14 [info]: Redis HIT relationship:character:6816473a0fd11d488fa7fbde
+2025-12-12 10:58:14 [info]: GET /api/relation/6816473a0fd11d488fa7fbde 304 31.548 ms - -
+2025-12-12 10:58:14 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 10:58:14 [info]: GET /api/character/get-my-character 304 25.833 ms - -
+2025-12-12 10:58:14 [info]: Redis HIT character:id:6816473a0fd11d488fa7fbde
+2025-12-12 10:58:14 [info]: GET /api/character/6816473a0fd11d488fa7fbde 304 28.730 ms - -
+2025-12-12 10:58:14 [info]: Redis HIT relationship:character:6816473a0fd11d488fa7fbde
+2025-12-12 10:58:14 [info]: GET /api/relation/6816473a0fd11d488fa7fbde 304 17.515 ms - -
+2025-12-12 10:58:17 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 10:58:17 [info]: GET /api/character/get-my-character 304 26.389 ms - -
+2025-12-12 10:58:17 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 10:58:17 [info]: GET /api/character/get-my-character 304 24.738 ms - -
+2025-12-12 10:58:30 [info]: Redis SET character:id:6816473a0fd11d488fa7fbde
+2025-12-12 10:58:30 [info]: Redis DEL [character:createdBy:6814a51d8bfe092dc37a0efb]
+2025-12-12 10:58:30 [info]: POST /api/character/generate-backstories/6816473a0fd11d488fa7fbde 200 16050.557 ms - 40507
+2025-12-12 11:00:01 [info]: POST /api/user/get-user 200 18.379 ms - 191
+2025-12-12 11:00:01 [info]: POST /api/user/get-user 200 30.156 ms - 191
+2025-12-12 11:00:02 [info]: Redis SET character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 11:00:02 [info]: GET /api/character/get-my-character 200 657.828 ms - 125753
+2025-12-12 11:00:02 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 11:00:02 [info]: GET /api/character/get-my-character 200 31.874 ms - 125750
+2025-12-12 11:00:46 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 11:00:46 [info]: GET /api/character/get-my-character 304 23.684 ms - -
+2025-12-12 11:00:46 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 11:00:46 [info]: GET /api/character/get-my-character 304 23.138 ms - -
+2025-12-12 11:01:00 [info]: Redis HIT chat:history:character:681771cca923cc2bdce72e3b
+2025-12-12 11:01:00 [info]: GET /api/message/681771cca923cc2bdce72e3b 200 18.638 ms - 1090
+2025-12-12 11:01:00 [info]: Redis HIT chat:history:character:681771cca923cc2bdce72e3b
+2025-12-12 11:01:00 [info]: GET /api/message/681771cca923cc2bdce72e3b 304 17.514 ms - -
+2025-12-12 11:01:03 [info]: Redis HIT chat:history:character:6816478d0fd11d488fa7fbe2
+2025-12-12 11:01:03 [info]: GET /api/message/6816478d0fd11d488fa7fbe2 304 17.720 ms - -
+2025-12-12 11:01:03 [info]: Redis HIT chat:history:character:6816478d0fd11d488fa7fbe2
+2025-12-12 11:01:03 [info]: GET /api/message/6816478d0fd11d488fa7fbe2 304 17.492 ms - -
+2025-12-12 11:01:37 [info]: POST /api/message 200 1873.789 ms - -
+2025-12-12 11:01:37 [info]: Redis DEL [chat:history:character:6816478d0fd11d488fa7fbe2]
+2025-12-12 11:01:52 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 11:01:52 [info]: GET /api/character/get-my-character 304 24.417 ms - -
+2025-12-12 11:01:52 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 11:01:52 [info]: GET /api/character/get-my-character 304 26.060 ms - -
+2025-12-12 11:03:33 [info]: Redis SET character:id:6816473a0fd11d488fa7fbde
+2025-12-12 11:03:33 [info]: Redis DEL [character:createdBy:6814a51d8bfe092dc37a0efb]
+2025-12-12 11:03:33 [info]: POST /api/character/generate-backstories/6816473a0fd11d488fa7fbde 200 15913.200 ms - 40392
+2025-12-12 11:03:41 [info]: Redis HIT character:id:6816473a0fd11d488fa7fbde
+2025-12-12 11:03:41 [info]: GET /api/character/6816473a0fd11d488fa7fbde 200 23.217 ms - 40401
+2025-12-12 11:03:41 [info]: Redis HIT relationship:character:6816473a0fd11d488fa7fbde
+2025-12-12 11:03:41 [info]: GET /api/relation/6816473a0fd11d488fa7fbde 304 33.733 ms - -
+2025-12-12 11:03:41 [info]: Redis HIT character:id:6816473a0fd11d488fa7fbde
+2025-12-12 11:03:41 [info]: GET /api/character/6816473a0fd11d488fa7fbde 304 29.659 ms - -
+2025-12-12 11:03:41 [info]: Redis HIT relationship:character:6816473a0fd11d488fa7fbde
+2025-12-12 11:03:41 [info]: GET /api/relation/6816473a0fd11d488fa7fbde 304 30.446 ms - -
+2025-12-12 11:03:42 [info]: Redis SET character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 11:03:42 [info]: GET /api/character/get-my-character 200 658.997 ms - 125638
+2025-12-12 11:03:42 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 11:03:42 [info]: GET /api/character/get-my-character 200 28.535 ms - 125635
+2025-12-12 11:05:24 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 11:05:24 [info]: GET /api/character/get-my-character 304 21.998 ms - -
+2025-12-12 11:05:24 [info]: Redis HIT character:id:6816473a0fd11d488fa7fbde
+2025-12-12 11:05:24 [info]: Redis HIT relationship:character:6816473a0fd11d488fa7fbde
+2025-12-12 11:05:24 [info]: GET /api/character/6816473a0fd11d488fa7fbde 304 42.215 ms - -
+2025-12-12 11:05:24 [info]: GET /api/relation/6816473a0fd11d488fa7fbde 304 42.087 ms - -
+2025-12-12 11:05:25 [info]: Redis SET character:id:6816473a0fd11d488fa7fbde
+2025-12-12 11:05:25 [info]: Redis DEL [character:createdBy:6814a51d8bfe092dc37a0efb]
+2025-12-12 11:05:25 [info]: POST /api/character/analyze-personality/6816473a0fd11d488fa7fbde 200 6017.818 ms - 41879
+2025-12-12 11:05:27 [info]: POST /api/user/get-user 200 17.916 ms - 191
+2025-12-12 11:05:27 [info]: POST /api/user/get-user 200 58.028 ms - 191
+2025-12-12 11:05:27 [info]: Redis HIT character:id:6816473a0fd11d488fa7fbde
+2025-12-12 11:05:27 [info]: Redis HIT relationship:character:6816473a0fd11d488fa7fbde
+2025-12-12 11:05:27 [info]: GET /api/character/6816473a0fd11d488fa7fbde 200 46.550 ms - 41879
+2025-12-12 11:05:27 [info]: GET /api/relation/6816473a0fd11d488fa7fbde 304 47.698 ms - -
+2025-12-12 11:05:27 [info]: Redis HIT relationship:character:6816473a0fd11d488fa7fbde
+2025-12-12 11:05:27 [info]: GET /api/relation/6816473a0fd11d488fa7fbde 304 17.779 ms - -
+2025-12-12 11:05:27 [info]: Redis HIT character:id:6816473a0fd11d488fa7fbde
+2025-12-12 11:05:27 [info]: GET /api/character/6816473a0fd11d488fa7fbde 304 35.961 ms - -
+2025-12-12 11:05:28 [info]: Redis SET character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 11:05:28 [info]: GET /api/character/get-my-character 200 662.276 ms - 125656
+2025-12-12 11:05:28 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 11:05:28 [info]: GET /api/character/get-my-character 200 32.075 ms - 125653
+2025-12-12 11:05:31 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 11:05:31 [info]: GET /api/character/get-my-character 304 32.176 ms - -
+2025-12-12 11:05:31 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 11:05:31 [info]: GET /api/character/get-my-character 304 63.429 ms - -
+2025-12-12 11:05:36 [info]: POST /api/user/get-user 200 18.886 ms - 191
+2025-12-12 11:05:36 [info]: POST /api/user/get-user 200 32.992 ms - 191
+2025-12-12 11:05:36 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 11:05:36 [info]: GET /api/character/get-my-character 304 25.320 ms - -
+2025-12-12 11:05:36 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 11:05:36 [info]: GET /api/character/get-my-character 304 22.986 ms - -
+2025-12-12 11:06:03 [info]: POST /api/user/get-user 200 23.570 ms - 191
+2025-12-12 11:06:03 [info]: POST /api/user/get-user 200 22.093 ms - 191
+2025-12-12 11:06:03 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 11:06:03 [info]: GET /api/character/get-my-character 304 24.951 ms - -
+2025-12-12 11:06:03 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 11:06:03 [info]: GET /api/character/get-my-character 304 27.421 ms - -
+2025-12-12 11:06:16 [info]: POST /api/user/get-user 200 17.717 ms - 191
+2025-12-12 11:06:16 [info]: POST /api/user/get-user 200 33.395 ms - 191
+2025-12-12 11:06:16 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 11:06:16 [info]: GET /api/character/get-my-character 304 33.210 ms - -
+2025-12-12 11:06:16 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 11:06:16 [info]: GET /api/character/get-my-character 304 21.174 ms - -
+2025-12-12 11:06:25 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 11:06:25 [info]: GET /api/character/get-my-character 304 22.794 ms - -
+2025-12-12 11:06:25 [info]: Redis HIT character:id:6816473a0fd11d488fa7fbde
+2025-12-12 11:06:25 [info]: Redis HIT relationship:character:6816473a0fd11d488fa7fbde
+2025-12-12 11:06:25 [info]: GET /api/character/6816473a0fd11d488fa7fbde 304 35.146 ms - -
+2025-12-12 11:06:25 [info]: GET /api/relation/6816473a0fd11d488fa7fbde 304 33.896 ms - -
+2025-12-12 11:06:25 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 11:06:25 [info]: GET /api/character/get-my-character 304 33.469 ms - -
+2025-12-12 11:06:25 [info]: Redis HIT relationship:character:6816473a0fd11d488fa7fbde
+2025-12-12 11:06:25 [info]: GET /api/relation/6816473a0fd11d488fa7fbde 304 31.712 ms - -
+2025-12-12 11:06:25 [info]: Redis HIT character:id:6816473a0fd11d488fa7fbde
+2025-12-12 11:06:25 [info]: GET /api/character/6816473a0fd11d488fa7fbde 304 32.032 ms - -
+2025-12-12 11:06:38 [info]: Redis DEL [relationship:character:6816473a0fd11d488fa7fbde, relationship:character:681771cca923cc2bdce72e3b, character:id:6816473a0fd11d488fa7fbde, character:id:681771cca923cc2bdce72e3b, character:createdBy:6814a51d8bfe092dc37a0efb, character:createdBy:6814a51d8bfe092dc37a0efb]
+2025-12-12 11:06:38 [info]: POST /api/relation/predict 201 763.752 ms - 549
+2025-12-12 11:06:55 [info]: Redis SET character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 11:06:55 [info]: GET /api/character/get-my-character 200 668.316 ms - 125656
+2025-12-12 11:06:55 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 11:06:55 [info]: GET /api/character/get-my-character 200 31.089 ms - 125653
+2025-12-12 11:09:27 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 11:09:27 [info]: GET /api/character/get-my-character 304 24.004 ms - -
+2025-12-12 11:09:27 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-12-12 11:09:27 [info]: GET /api/character/get-my-character 304 22.804 ms - -

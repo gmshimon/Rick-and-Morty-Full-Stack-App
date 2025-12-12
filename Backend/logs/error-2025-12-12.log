@@ -1,0 +1,5 @@
+2025-12-12 10:48:28 [error]: 404 No endpoints found for deepseek/deepseek-r1-distill-qwen-32b:free.
+2025-12-12 10:52:35 [error]: Backstory regeneration failed for 6816478d0fd11d488fa7fbe2: 404 No endpoints found for deepseek/deepseek-r1-distill-qwen-32b:free.
+2025-12-12 10:53:18 [error]: 404 No endpoints found for deepseek/deepseek-r1-distill-qwen-32b:free.
+2025-12-12 10:53:28 [error]: Could not load the default credentials. Browse to https://cloud.google.com/docs/authentication/getting-started for more information.
+2025-12-12 10:55:00 [error]: Could not load the default credentials. Browse to https://cloud.google.com/docs/authentication/getting-started for more information.

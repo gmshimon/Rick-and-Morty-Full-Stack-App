@@ -12,49 +12,51 @@ const initialState = {
 }
 
 export const fetchMessages = createAsyncThunk(
-    'fetchMessages',
-    async (characterId) => {
-      const res = await axiosSecure.get(`/message/${characterId}`)
-      // API returns an array of { characterId, role, content, createdAt, ... }
-      // we map to { id, role, content, timestamp }
-      return res.data.data.map((m, idx) => ({
-        id: idx,
-        role: m.role,
-        content: m.content,
-        timestamp: m.createdAt,
-      }))
-    }
-  )
+  'fetchMessages',
+  async (characterId) => {
+    const res = await axiosSecure.get(`/message/${characterId}`)
+    // API returns an array of { characterId, role, content, createdAt, ... }
+    // Keep IDs stable when available so React keys don't reshuffle
+    return res.data.data.map((m, idx) => ({
+      id: m._id || idx,
+      role: m.role,
+      content: m.content,
+      createdAt: m.createdAt,
+    }))
+  }
+)
 
 export const sendMessage = createAsyncThunk(
   'sendMessage',
   async ({ characterId, text }) => {
-    // 1) Call your backend (non‐streaming) endpoint
+    // The backend streams text/event-stream; Axios resolves with the full text body.
     const response = await axiosSecure.post('/message', {
       characterId,
       userMessage: text,
-      stream: false // ensure your backend returns a single JSON payload
     })
 
-    // 2) Extract the assistant reply
-    const assistantText = response.data.choices?.[0]?.message?.content || ''
+    // Extract plain text (fallback to OpenAI-style shape if it changes).
+    const assistantText =
+      typeof response.data === 'string'
+        ? response.data
+        : response.data?.assistant ||
+          response.data?.choices?.[0]?.message?.content ||
+          ''
 
-    // 3) Build user + assistant message objects
     const timestamp = new Date().toISOString()
     const userMessage = {
-      id: Date.now(),
+      id: `user-${Date.now()}`,
       role: 'user',
       content: text,
-      timestamp
+      createdAt: timestamp,
     }
     const assistantMessage = {
-      id: Date.now() + 1,
+      id: `assistant-${Date.now() + 1}`,
       role: 'assistant',
       content: assistantText,
-      timestamp
+      createdAt: timestamp,
     }
 
-    // Return both so the reducer can push them in one go
     return { userMessage, assistantMessage }
   }
 )
@@ -101,7 +103,9 @@ const messagesSlice = createSlice({
           state.isSendMessageError = false
         })
         .addCase(sendMessage.fulfilled, (state, action) => {
-
+          const { userMessage, assistantMessage } = action.payload
+          state.messages.push(userMessage)
+          if (assistantMessage?.content) state.messages.push(assistantMessage)
           state.isSendMessageLoading = false
           state.isSendMessageSuccess = true
         })

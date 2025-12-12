@@ -20,6 +20,7 @@ import {
   getSingleCharacter,
   analyzePersonality,
   reset,
+  reGenerateBackstory,
   generateRecommendations,
 } from '@/lib/Features/characterSlice'
 import Loading from '@/components/Loading/Loading'
@@ -42,6 +43,9 @@ const CharacterRelationshipPage = () => {
     analyzePersonalityLoading,
     analyzePersonalitySuccess,
     analyzePersonalityError,
+    reGenBackstoryLoading,
+    reGenBackstorySuccess,
+    reGenBackstoryError,
     generateRecommendationLoading,
     generateRecommendationSuccess,
     generateRecommendationError
@@ -117,6 +121,32 @@ const CharacterRelationshipPage = () => {
       })
       dispatch(reset())
     }
+    if (reGenBackstorySuccess) {
+      toast.success('Backstory generated', {
+        position: 'top-right',
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: 'dark'
+      })
+      dispatch(reset())
+    }
+    if (reGenBackstoryError) {
+      toast.error('Failed to generate backstory', {
+        position: 'top-right',
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: 'dark'
+      })
+      dispatch(reset())
+    }
     if(generateRecommendationSuccess){
       toast.success('Episodes recommended successfully',{
         position:'top-right',
@@ -149,6 +179,8 @@ const CharacterRelationshipPage = () => {
     createRelationError,
     analyzePersonalitySuccess,
     analyzePersonalityError,
+    reGenBackstorySuccess,
+    reGenBackstoryError,
     generateRecommendationSuccess,
     generateRecommendationError
   ])
@@ -227,7 +259,15 @@ const totalPages = Math.ceil((singleCharacter?.episodes?.length || 0) / episodes
         transition={{ delay: 0.2 }}
       >
         <Card className='p-6'>
-          <h2 className='text-2xl font-bold mb-4'>Character Backstory</h2>
+          <div className='flex items-center justify-between gap-4 mb-4'>
+            <h2 className='text-2xl font-bold'>Character Backstory</h2>
+            <Button
+              onClick={() => dispatch(reGenerateBackstory(id))}
+              disabled={reGenBackstoryLoading}
+            >
+              {reGenBackstoryLoading ? 'Generating...' : 'Generate Backstory'}
+            </Button>
+          </div>
           <div className='prose prose-lg max-w-none'>
             <p className='text-lg leading-relaxed text-muted-foreground'>
               {singleCharacter.backstory ||

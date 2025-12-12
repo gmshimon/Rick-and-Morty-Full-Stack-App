@@ -1,0 +1,35 @@
+2025-11-03 19:56:18 [debug]: Cached user simon.rosedale99@gmail.com for 3600s
+2025-11-03 19:56:18 [info]: POST /api/user 201 147.429 ms - 413
+2025-11-03 19:56:18 [info]: POST /api/user/get-user 200 116.853 ms - 191
+2025-11-03 19:56:18 [info]: POST /api/user/get-user 200 115.803 ms - 191
+2025-11-03 19:56:29 [info]: Redis SET character:createdBy:6908fad2865d74c34fbf3f6d
+2025-11-03 19:56:29 [info]: GET /api/character/get-my-character 200 236.533 ms - 77
+2025-11-03 19:56:30 [info]: Redis HIT character:createdBy:6908fad2865d74c34fbf3f6d
+2025-11-03 19:56:30 [info]: GET /api/character/get-my-character 200 115.841 ms - 74
+2025-11-03 19:59:32 [info]: POST /api/user/get-user 200 116.850 ms - 191
+2025-11-03 19:59:32 [info]: POST /api/user/get-user 200 116.699 ms - 191
+2025-11-03 19:59:32 [info]: Redis HIT character:createdBy:6908fad2865d74c34fbf3f6d
+2025-11-03 19:59:32 [info]: GET /api/character/get-my-character 304 116.757 ms - -
+2025-11-03 19:59:32 [info]: Redis HIT character:createdBy:6908fad2865d74c34fbf3f6d
+2025-11-03 19:59:32 [info]: GET /api/character/get-my-character 304 114.831 ms - -
+2025-11-03 19:59:50 [info]: Redis HIT character:createdBy:6908fad2865d74c34fbf3f6d
+2025-11-03 19:59:50 [info]: GET /api/character/get-my-character 304 114.086 ms - -
+2025-11-03 19:59:50 [info]: Redis HIT character:createdBy:6908fad2865d74c34fbf3f6d
+2025-11-03 19:59:50 [info]: GET /api/character/get-my-character 304 114.557 ms - -
+2025-11-03 19:59:55 [info]: Redis HIT character:createdBy:6908fad2865d74c34fbf3f6d
+2025-11-03 19:59:55 [info]: GET /api/character/get-my-character 304 114.335 ms - -
+2025-11-03 19:59:55 [info]: Redis HIT character:createdBy:6908fad2865d74c34fbf3f6d
+2025-11-03 19:59:55 [info]: GET /api/character/get-my-character 304 113.479 ms - -
+2025-11-03 20:01:10 [info]: User already exists: simon.rosedale99@gmail.com
+2025-11-03 20:01:10 [debug]: Cached user simon.rosedale99@gmail.com for 3600s
+2025-11-03 20:01:10 [info]: POST /api/user 200 235.290 ms - 407
+2025-11-03 20:01:10 [info]: POST /api/user/get-user 200 117.138 ms - 191
+2025-11-03 20:01:10 [info]: POST /api/user/get-user 200 116.942 ms - 191
+2025-11-03 20:01:14 [info]: Redis SET character:createdBy:6814a51d8bfe092dc37a0efb
+2025-11-03 20:01:14 [info]: GET /api/character/get-my-character 200 928.770 ms - 86687
+2025-11-03 20:01:14 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-11-03 20:01:14 [info]: GET /api/character/get-my-character 200 346.026 ms - 86684
+2025-11-03 20:01:24 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-11-03 20:01:24 [info]: GET /api/character/get-my-character 304 345.987 ms - -
+2025-11-03 20:01:24 [info]: Redis HIT character:createdBy:6814a51d8bfe092dc37a0efb
+2025-11-03 20:01:24 [info]: GET /api/character/get-my-character 304 117.301 ms - -

@@ -9,7 +9,7 @@ const openai = new OpenAI({
 });
   // return the async-iterable directly
   return openai.chat.completions.create({
-    model: 'deepseek/deepseek-r1-distill-qwen-32b:free',
+    model: 'deepseek/deepseek-r1-distill-qwen-32b',
     messages,
     stream: true
   })
